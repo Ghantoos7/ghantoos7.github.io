@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Georgio Ghnatos, Data Engineer</title>
+<meta name="description" content="Georgio Ghnatos, data engineer. Pipelines, warehouses, analytics.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0b0d'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ff6a3d' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet confidence. No jokes, no theme.
+   IDEA: just the person, on a dark field where data moves slowly underneath.
+   PICTURE: a calm dot field; a few orange points travel along the rows like records through a pipeline; the cursor bends the field.
+   COLOUR and TYPE: near-black, off-white, one signal orange. Geist and Geist Mono.
+   LAYOUT: one screen. Time and place top, huge name, three short lines, links at the bottom. */
+:root{color-scheme:dark;--bg:#0b0b0d;--ink:#f2f1ee;--soft:#8d8c88;--dim:#4a4a4f;--acc:#ff6a3d}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:400 16px/1.6 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.mono{font-family:"Geist Mono",ui-monospace,monospace}
+#field{position:fixed;inset:0;width:100%;height:100%;display:block}
+.page{position:relative;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(20px,4vw,48px);max-width:1440px;margin:0 auto;pointer-events:none}
+.page a,.page button{pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="field" aria-hidden="true"></canvas>
+
+<style>
+.bar{display:flex;justify-content:space-between;gap:16px;font-size:13px;color:var(--soft)}
+.bar b{color:var(--ink);font-weight:500}
+.live{display:inline-flex;align-items:center;gap:8px}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+main{align-self:center;padding:clamp(48px,10vh,120px) 0}
+h1{margin:0;font-weight:600;font-size:clamp(56px,11.5vw,184px);line-height:.86;letter-spacing:-.055em}
+h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.role{margin:clamp(22px,3vw,34px) 0 0;font-size:clamp(20px,2.2vw,28px);font-weight:400;letter-spacing:-.01em}
+.role em{font-style:normal;color:var(--acc)}
+.lines{margin:clamp(26px,4vw,44px) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,max-content));gap:10px clamp(28px,5vw,72px);font-size:14px}
+.lines div{display:flex;flex-direction:column;gap:2px}
+.lines span{color:var(--soft);font-size:12px;letter-spacing:.04em}
+@media(max-width:720px){.lines{grid-template-columns:1fr 1fr}}
+.reveal{opacity:0;transform:translateY(14px);animation:in .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes in{to{opacity:1;transform:none}}
+</style>
+<div class="page">
+  <div class="bar mono">
+    <span class="live"><i></i><span><b id="time">--:--</b></span></span>
+    <span>MMXXVI</span>
+  </div>
+
+  <main>
+    <h1 class="reveal">Georgio<span>Ghnatos</span></h1>
+    <p class="role reveal" style="animation-delay:.15s">Data engineer. <em>Pipelines, warehouses, analytics.</em></p>
+    <div class="lines reveal" style="animation-delay:.3s">
+      <div><span class="mono">STUDYING</span>MSc Data Science, LAU</div>
+      <div><span class="mono">WORKS WITH</span>Python, SQL, Spark, Kafka, Airflow, AWS, GCP</div>
+      <div><span class="mono">WORKING AT</span>Anexya</div>
+    </div>
+  </main>
+
+<style>
+.foot{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;border-top:1px solid #222226;padding-top:20px}
+.links{display:flex;gap:clamp(18px,3vw,36px);flex-wrap:wrap;font-size:clamp(16px,1.6vw,19px);font-weight:500}
+.links a{position:relative;display:inline-flex;gap:6px;align-items:center}
+.links a::after{content:"";position:absolute;left:0;right:100%;bottom:-3px;height:1px;background:var(--acc);transition:right .35s cubic-bezier(.2,.7,.2,1)}
+.links a:hover::after,.links a:focus-visible::after{right:0}
+.links a:focus-visible{outline:none}
+.links small{color:var(--soft);font-size:.7em;transition:color .2s,transform .2s}
+.links a:hover small{color:var(--acc);transform:translate(2px,-2px)}
+.copy{background:none;border:1px solid #2a2a2f;color:var(--ink);font:500 13px "Geist Mono",monospace;padding:10px 14px;border-radius:999px;cursor:pointer;transition:border-color .2s,color .2s}
+.copy:hover{border-color:var(--acc)}
+.copy.done{color:var(--acc);border-color:var(--acc)}
+</style>
+  <footer class="foot reveal" style="animation-delay:.45s">
+    <nav class="links">
+      <a href="mailto:ghnatios1@gmail.com">Email <small>↗</small></a>
+      <a href="https://www.linkedin.com/in/georgio-ghnatos-33a295222/" target="_blank" rel="noopener">LinkedIn <small>↗</small></a>
+      <a href="https://github.com/Ghantoos7" target="_blank" rel="noopener">GitHub <small>↗</small></a>
+    </nav>
+    <button class="copy" id="copy">ghnatios1@gmail.com</button>
+  </footer>
+</div>
+
+<style>
+.sec{position:relative;max-width:1440px;margin:0 auto;padding:clamp(70px,11vw,150px) clamp(20px,4vw,48px) 0}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 40px;align-items:baseline;margin-bottom:clamp(28px,4vw,48px)}
+.head .mono{font-size:13px;color:var(--soft)}
+.head .mono b{color:var(--acc);font-weight:500}
+.head h2{margin:0;font-weight:500;font-size:clamp(30px,4.2vw,58px);line-height:1;letter-spacing:-.04em}
+.head h2 span{color:var(--soft)}
+@media(max-width:760px){.head{grid-template-columns:1fr}}
+.up{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.up.seen{opacity:1;transform:none}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#222226;border:1px solid #222226;border-radius:18px;overflow:hidden}
+.card{background:rgba(11,11,13,.92);padding:clamp(22px,2.6vw,34px);display:flex;flex-direction:column;gap:14px;min-height:300px;position:relative;transition:background .3s}
+.card:hover{background:rgba(20,20,23,.95)}
+.card .n{font:500 12px "Geist Mono",monospace;color:var(--soft)}
+.card h3{margin:auto 0 0;font-weight:500;font-size:clamp(22px,2vw,28px);letter-spacing:-.03em;line-height:1.1}
+.card p{margin:0;color:var(--soft);font-size:15px;max-width:36ch}
+.card .tags{display:flex;flex-wrap:wrap;gap:6px}
+.card .tags i{font:400 12px "Geist Mono",monospace;font-style:normal;border:1px solid #2a2a2f;border-radius:999px;padding:3px 10px;color:#c9c8c4;transition:border-color .2s,color .2s}
+.card:hover .tags i{border-color:#3a3a40}
+.card svg{position:absolute;top:clamp(22px,2.6vw,34px);right:clamp(22px,2.6vw,34px);width:64px;height:40px;overflow:visible}
+.card svg *{fill:none;stroke:var(--dim);stroke-width:1.5;transition:stroke .3s}
+.card:hover svg .a{stroke:var(--acc)}
+@media(max-width:900px){.cards{grid-template-columns:1fr}.card{min-height:230px}}
+</style>
+<section class="sec" aria-labelledby="h-do">
+  <div class="head up"><span class="mono"><b>01</b> / What I do</span><h2 id="h-do">From raw data to numbers <span>people can act on.</span></h2></div>
+  <div class="cards up">
+    <article class="card">
+      <span class="n">A</span>
+      <svg viewBox="0 0 64 40" aria-hidden="true"><path d="M2 8h20M2 20h20M2 32h20"/><path class="a" d="M22 8c12 0 12 12 22 12M22 32c12 0 12-12 22-12M22 20h40"/></svg>
+      <h3>Ingestion</h3>
+      <p>Getting data out of databases, APIs, files and event streams, in batch or in real time.</p>
+      <div class="tags"><i>Python</i><i>Kafka</i><i>Spark</i><i>AWS</i></div>
+    </article>
+    <article class="card">
+      <span class="n">B</span>
+      <svg viewBox="0 0 64 40" aria-hidden="true"><rect x="2" y="4" width="22" height="32" rx="3"/><rect class="a" x="40" y="4" width="22" height="14" rx="3"/><rect x="40" y="22" width="22" height="14" rx="3"/><path class="a" d="M24 20h16"/></svg>
+      <h3>Modelling</h3>
+      <p>Turning raw tables into clear facts and dimensions, ready for reports and models.</p>
+      <div class="tags"><i>SQL</i><i>BigQuery</i><i>GCP</i><i>Spark</i></div>
+    </article>
+    <article class="card">
+      <span class="n">C</span>
+      <svg viewBox="0 0 64 40" aria-hidden="true"><path d="M2 30l14-12 12 8 14-16"/><path class="a" d="M42 10l20 0M52 4v12"/></svg>
+      <h3>Platform</h3>
+      <p>Scheduling, containers and cloud infrastructure that keep everything running day to day.</p>
+      <div class="tags"><i>Airflow</i><i>Docker</i><i>AWS</i></div>
+    </article>
+  </div>
+</section>
+
+
+<style>
+.path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid #222226}
+.step{padding:22px 20px 0 0;position:relative}
+.step::before{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;border-radius:50%;background:var(--dim)}
+.step.now::before{background:var(--acc);box-shadow:0 0 12px var(--acc)}
+.step .mono{font-size:12px;color:var(--soft)}
+.step.now .mono{color:var(--acc)}
+.step h3{margin:8px 0 4px;font-weight:500;font-size:20px;letter-spacing:-.02em;line-height:1.2}
+.step p{margin:0;color:var(--soft);font-size:14px}
+@media(max-width:860px){.path{grid-template-columns:1fr 1fr;row-gap:34px}}
+@media(max-width:480px){.path{grid-template-columns:1fr;border-top:0;border-left:1px solid #222226;padding-left:20px;row-gap:28px}.step{padding:0}.step::before{left:-24px;top:6px}}
+</style>
+<section class="sec" aria-labelledby="h-path">
+  <div class="head up"><span class="mono"><b>02</b> / Path</span><h2 id="h-path">Where I've been <span>so far.</span></h2></div>
+  <div class="path up">
+    <div class="step now"><span class="mono">NOW</span><h3>Data Engineer</h3><p>Anexya</p></div>
+    <div class="step now"><span class="mono">NOW</span><h3>MSc Data Science</h3><p>Lebanese American University</p></div>
+    <div class="step"><span class="mono">2026</span><h3>Graduate Diploma, AI &amp; Data Science</h3><p>American University of Beirut</p></div>
+    <div class="step"><span class="mono">BEFORE</span><h3>BSc Computer Science</h3><p>Lebanese American University · then Murex</p></div>
+  </div>
+</section>
+
+<style>
+.end{padding-bottom:clamp(30px,5vw,48px)}
+.big{display:block;font-weight:500;font-size:clamp(22px,8.1vw,132px);line-height:.95;letter-spacing:-.05em;margin:0 0 clamp(40px,6vw,80px);white-space:nowrap}
+.big a{background:linear-gradient(var(--acc),var(--acc)) 0 100%/0 2px no-repeat;transition:background-size .5s cubic-bezier(.2,.7,.2,1),color .3s}
+.big a:hover{background-size:100% 2px;color:#fff}
+.big span{color:var(--soft)}
+.fine{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--soft);border-top:1px solid #222226;padding-top:18px}
+</style>
+<section class="sec end" aria-labelledby="h-talk">
+  <div class="head up"><span class="mono"><b>03</b> / Contact</span><h2 id="h-talk">Got messy data? <span>Say hi.</span></h2></div>
+  <p class="big up"><a href="mailto:ghnatios1@gmail.com">ghnatios1<span>@gmail.com</span></a></p>
+  <div class="fine mono"><span>Georgio Ghnatos</span><span><a href="https://www.linkedin.com/in/georgio-ghnatos-33a295222/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/Ghantoos7" target="_blank" rel="noopener">GitHub</a></span></div>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+/* local time */
+const t=()=>{$('#time').textContent=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Beirut'}).format(new Date())};t();setInterval(t,15000);
+/* copy email */
+$('#copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('ghnatios1@gmail.com');b.textContent='copied';b.classList.add('done')}catch{location.href='mailto:ghnatios1@gmail.com'}setTimeout(()=>{b.textContent='ghnatios1@gmail.com';b.classList.remove('done')},1600)});
+
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.up').forEach(n=>io.observe(n));
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('.up').forEach(n=>n.classList.add('seen'));
+/* dot field */
+const c=$('#field'),x=c.getContext('2d');const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,dpr,G,cols,rows,mx=-1e4,my=-1e4,packets=[];
+function size(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+  G=W<700?20:26;cols=Math.ceil(W/G)+1;rows=Math.ceil(H/G)+1;
+  packets=Array.from({length:Math.round(rows*.35)},()=>newPacket(true))}
+function newPacket(any){return{r:Math.random()*rows|0,x:any?Math.random()*W:-40,v:30+Math.random()*70,len:3+(Math.random()*5|0)}}
+addEventListener('resize',size);size();
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
+addEventListener('pointerleave',()=>{mx=my=-1e4});
+let last=performance.now();
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;const T=now/1000;
+  x.clearRect(0,0,W,H);
+  for(let j=0;j<rows;j++){for(let i=0;i<cols;i++){
+    let px=i*G,py=j*G;
+    const w=Math.sin(i*.18+T*.6)*Math.cos(j*.22-T*.45)+Math.sin((i+j)*.07+T*.3);
+    let a=.07+.06*w;
+    const dx=px-mx,dy=py-my,d2=dx*dx+dy*dy;
+    if(d2<32000){const k=1-d2/32000;a+=.35*k;const d=Math.sqrt(d2)||1;px+=dx/d*10*k;py+=dy/d*10*k}
+    x.fillStyle=`rgba(242,241,238,${Math.max(.02,a)})`;x.fillRect(px-1,py-1,2,2)}}
+  /* packets: a few records moving along rows */
+  for(const p of packets){p.x+=p.v*dt;
+    const i0=Math.floor(p.x/G);
+    for(let k=0;k<p.len;k++){const i=i0-k;if(i<0||i>cols)continue;
+      x.fillStyle=`rgba(255,106,61,${(1-k/p.len)*.85})`;const s=k?2:3;x.fillRect(i*G-s/2,p.r*G-s/2,s,s)}
+    if(p.x>W+p.len*G)Object.assign(p,newPacket(false))}
+  if(!reduce)requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
