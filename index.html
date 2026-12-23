@@ -40,7 +40,7 @@ h1{margin:0;font-weight:600;font-size:clamp(56px,11.5vw,184px);line-height:.86;l
 h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
 .role{margin:clamp(22px,3vw,34px) 0 0;font-size:clamp(20px,2.2vw,28px);font-weight:400;letter-spacing:-.01em}
 .role em{font-style:normal;color:var(--acc)}
-.lines{margin:clamp(26px,4vw,44px) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,max-content));gap:10px clamp(28px,5vw,72px);font-size:14px}
+.lines{margin:clamp(26px,4vw,44px) 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,max-content));gap:10px clamp(28px,5vw,72px);font-size:14px}
 .lines div{display:flex;flex-direction:column;gap:2px}
 .lines span{color:var(--soft);font-size:12px;letter-spacing:.04em}
 @media(max-width:720px){.lines{grid-template-columns:1fr 1fr}}
@@ -60,6 +60,7 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
       <div><span class="mono">STUDYING</span>MSc Data Science, LAU</div>
       <div><span class="mono">WORKS WITH</span>Python, SQL, Spark, Kafka, Airflow, AWS, GCP</div>
       <div><span class="mono">WORKING AT</span>Anexya</div>
+      <div><span class="mono">BEFORE</span>BMW Group, Murex</div>
     </div>
   </main>
 
@@ -139,24 +140,42 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
 
 
 <style>
-.path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid #222226}
-.step{padding:22px 20px 0 0;position:relative}
+.work{list-style:none;margin:0;padding:0;border-top:1px solid #222226}
+.work li{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.2fr) 110px;gap:10px 40px;align-items:baseline;padding:clamp(24px,3vw,40px) 0;border-bottom:1px solid #222226;transition:padding .35s cubic-bezier(.2,.7,.2,1)}
+.work h3{margin:0;font-weight:600;font-size:clamp(38px,5.6vw,84px);line-height:.95;letter-spacing:-.05em;transition:color .25s}
+.work b{font-weight:500;font-size:18px;letter-spacing:-.01em}
+.work p{margin:6px 0 0;color:var(--soft);font-size:15px;max-width:44ch}
+.work .mono{font-size:13px;color:var(--soft);white-space:nowrap;text-align:right}
+.work .now .mono{color:var(--acc)}
+.work li:hover{padding-left:14px}.work li:hover h3{color:var(--acc)}
+@media(max-width:860px){.work li{grid-template-columns:1fr}.work .mono{order:-1;text-align:left}}
+</style>
+<section class="sec" aria-labelledby="h-work">
+  <div class="head up"><span class="mono"><b>02</b> / Work</span><h2 id="h-work">Where I've worked.</h2></div>
+  <ol class="work up">
+    <li class="now"><h3>Anexya</h3><div><b>Data Engineer</b><p>Data pipelines, warehouse and dashboards on AWS and GCP. Leading a team of two.</p></div><span class="mono">2025 to now</span></li>
+    <li><h3>BMW Group</h3><div><b>Data &amp; Software Engineer, internship</b><p>Interpretable machine learning for engine health data, and onboarding pipelines on Palantir.</p></div><span class="mono">2024</span></li>
+    <li><h3>Murex</h3><div><b>Data Engineer</b><p>Started as an intern and stayed on part-time. Data quality and reporting for enterprise systems.</p></div><span class="mono">2023 to 2024</span></li>
+    <li><h3>SE Factory</h3><div><b>Computer Science Instructor</b><p>Taught adult students from first lines of Python up to algorithms.</p></div><span class="mono">2023 to 2025</span></li>
+  </ol>
+</section>
+
+<style>
+.edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #222226}
+.step{padding:24px 28px 0 0;position:relative}
 .step::before{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;border-radius:50%;background:var(--dim)}
 .step.now::before{background:var(--acc);box-shadow:0 0 12px var(--acc)}
-.step .mono{font-size:12px;color:var(--soft)}
-.step.now .mono{color:var(--acc)}
-.step h3{margin:8px 0 4px;font-weight:500;font-size:20px;letter-spacing:-.02em;line-height:1.2}
-.step p{margin:0;color:var(--soft);font-size:14px}
-@media(max-width:860px){.path{grid-template-columns:1fr 1fr;row-gap:34px}}
-@media(max-width:480px){.path{grid-template-columns:1fr;border-top:0;border-left:1px solid #222226;padding-left:20px;row-gap:28px}.step{padding:0}.step::before{left:-24px;top:6px}}
+.step .mono{font-size:13px;color:var(--soft)}.step.now .mono{color:var(--acc)}
+.step h3{margin:10px 0 6px;font-weight:500;font-size:clamp(22px,2.2vw,30px);letter-spacing:-.03em;line-height:1.12}
+.step p{margin:0;color:var(--soft);font-size:15px}
+@media(max-width:760px){.edu{grid-template-columns:1fr;border-top:0;border-left:1px solid #222226;padding-left:20px;row-gap:32px}.step{padding:0}.step::before{left:-24px;top:7px}}
 </style>
-<section class="sec" aria-labelledby="h-path">
-  <div class="head up"><span class="mono"><b>02</b> / Path</span><h2 id="h-path">Where I've been <span>so far.</span></h2></div>
-  <div class="path up">
-    <div class="step now"><span class="mono">NOW</span><h3>Data Engineer</h3><p>Anexya</p></div>
-    <div class="step now"><span class="mono">NOW</span><h3>MSc Data Science</h3><p>Lebanese American University</p></div>
-    <div class="step"><span class="mono">2026</span><h3>Graduate Diploma, AI &amp; Data Science</h3><p>American University of Beirut</p></div>
-    <div class="step"><span class="mono">BEFORE</span><h3>BSc Computer Science</h3><p>Lebanese American University · then Murex</p></div>
+<section class="sec" aria-labelledby="h-edu">
+  <div class="head up"><span class="mono"><b>03</b> / Education</span><h2 id="h-edu">Where I've studied.</h2></div>
+  <div class="edu up">
+    <div class="step now"><span class="mono">2026 to now</span><h3>MSc Data Science</h3><p>Lebanese American University</p></div>
+    <div class="step"><span class="mono">2025 to 2026</span><h3>Graduate Diploma, AI &amp; Data Science</h3><p>American University of Beirut</p></div>
+    <div class="step"><span class="mono">2021 to 2024</span><h3>BSc Computer Science</h3><p>Lebanese American University, minor in Business Data Analytics</p></div>
   </div>
 </section>
 
@@ -169,7 +188,7 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
 .fine{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--soft);border-top:1px solid #222226;padding-top:18px}
 </style>
 <section class="sec end" aria-labelledby="h-talk">
-  <div class="head up"><span class="mono"><b>03</b> / Contact</span><h2 id="h-talk">Got messy data? <span>Say hi.</span></h2></div>
+  <div class="head up"><span class="mono"><b>04</b> / Contact</span><h2 id="h-talk">Got messy data? <span>Say hi.</span></h2></div>
   <p class="big up"><a href="mailto:ghnatios1@gmail.com">ghnatios1<span>@gmail.com</span></a></p>
   <div class="fine mono"><span>Georgio Ghnatos</span><span><a href="https://www.linkedin.com/in/georgio-ghnatos-33a295222/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/Ghantoos7" target="_blank" rel="noopener">GitHub</a></span></div>
 </section>
